@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apostles Spotlights</title>
+    <style>
+        /* Insert styles here */
+        body {
+            background-color: #E8ECED;
+        }
+        #wrapper {
+            width: 900px;
+            height: 700px;
+            background: url("images/christus.webp");
+            border: 10px solid black;
+            border-radius: 20px;
+            margin: 0 auto;
+            background-size: cover;
+            background-position: -126px 0px;
+        }
+        .spotlight {
+            border: 10px solid white;
+            border-radius: 50%;
+            height: 200px;
+            width: 200px;
+            overflow: hidden;
+        }
+        .spotlight img {
+            width: 200px;
+        }
+        #pres {
+            display: flex;
+            justify-content: center; 
+            gap: 20px;
+        }
+       h2 {
+        text-align: center;
+        font-size: 32px;
+       }
+       .spotlight12 {
+        border: 5px solid white;
+        border-radius: 50%;
+        height: 75px;
+        width: 75px;
+        overflow: hidden;
+       }
+       .spotlight12 img {
+        width: 75px;
+       }
+       #twelve {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        justify-items: center;
+        }
+        h3 {
+            text-align: center;
+            font-size: 24px;
+            text-shadow: white;
+        }
+        .spotlight:hover {
+            border-color: gold;
+        } 
+        .spotlight12:hover {
+        border-color: gold;
+        }
+        #pres .spotlight:nth-child(2) {
+            height: 220px;  
+            width: 220px;
+        }
+
+        #pres .spotlight:nth-child(2) img {
+            width: 220px;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <h2>First Presidency</h2>
+        <div id="pres">
+                <div class="spotlight">
+                    <img src="images/eyring.webp" alt="president Eyring">
+                </div>
+            <a href="https://www.churchofjesuschrist.org/study/general-conference/speakers/dallin-h-oaks">
+                <div class="spotlight">
+                    <img src="images/oaks.webp" alt="president Oaks">
+                </div>
+            </a>
+            <div class="spotlight">
+                <img src="images/christofferson.webp" alt="elder Christofferson">
+            </div>
+        </div>
+        <h3>The Quorum of the Twelve Apostles</h3>
+        <div id="twelve">
+            <div class="spotlight12">
+                <img src="images/holland.webp" alt="president holland">
+            </div>
+            <div class="spotlight12">
+                <img src="images/uchtdorf.webp" alt="elder uchtdorf">
+            </div>
+            <div class="spotlight12">
+                <img src="images/bednar.webp" alt="elder bednar">
+            </div>
+            <div class="spotlight12">
+                <img src="images/cook.webp" alt="elder cook">
+            </div>
+            <div class="spotlight12">
+                <img src="images/anderson.webp" alt="elder anderson">
+            </div>
+            <div class="spotlight12">
+                <img src="images/rasband.webp" alt="elder rasband">
+            </div>
+            <div class="spotlight12">
+                <img src="images/stevenson.webp" alt="elder stevenson">
+            </div>
+            <div class="spotlight12">
+                <img src="images/renlund.webp" alt="elder renlund">
+            </div>
+            <div class="spotlight12">
+                <img src="images/gong.webp" alt="elder gong">
+            </div>
+            <div class="spotlight12">
+                <img src="images/soares.webp" alt="elder soares">
+            </div>
+            <div class="spotlight12">
+                <img src="images/kearon.webp" alt="elder kearon">
+            </div>
+            <div class="spotlight12">
+                <img src="images/locked.webp" alt="elder locked">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

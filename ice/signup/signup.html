@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Feed Sign Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: rgb(120, 96, 64);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Georgia, serif;
+        }
+
+        .formContainer {
+            background-color: white;
+            border: 8px solid #4169B3;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            background-image: url(images/jesus_feeds_5000.jpg)
+        }
+
+        .headerText {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+            width: 100%;
+        }
+
+        .headerText h1 {
+            font-size: 2.8em;
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+
+        .headerText p {
+            font-size: 1.5em;
+            font-style: italic;
+        }
+
+        #closeBtn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: white;
+            border: 2px solid #333;
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        #closeBtn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .formContent {
+            padding: 30px 40px;
+        }
+
+        .formContent h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        #myForm {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 15px 20px;
+            align-items: center;
+        }
+
+        #myForm > label {
+            text-align: right;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        #myForm input[type="text"],
+        #myForm input[type="password"],
+        #myForm input[type="email"] {
+            padding: 8px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .genderGroup {
+            display: flex;
+            gap: 15px;
+        }
+
+        .genderGroup label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Checkbox sections */
+        .checkboxSection {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .checkboxSection input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkboxSection label {
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Submit section */
+        .submitSection {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .submitSection button {
+            padding: 8px 30px;
+            background-color: #f0f0f0;
+            border: 2px solid #999;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submitSection button:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Scriptures */
+        .scriptureBooks {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            background-color: #1a1a1a;
+        }
+
+        .bookItem {
+              background-color: #1a1a1a;
+            border-right: 1px solid #333;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            overflow: hidden;
+        }
+
+        .bookItem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .bookItem:last-child {
+            border-right: none;
+        }
+
+        .bookItem:hover {
+            background-color: #2a2a2a;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .headerText h1 {
+                font-size: 2em;
+            }
+
+            .headerText p {
+                font-size: 1.2em;
+            }
+
+            .formContent {
+                padding: 20px;
+            }
+
+            #myForm {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            #myForm > label {
+                text-align: left;
+            }
+
+            .scriptureBooks {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="formContainer">
+        <!-- Header with image and text overlay -->
+        <div class="header">
+            <button type="button" id="closeBtn">X</button>
+            <div class="headerText">
+                <h1>Daily Feed</h1>
+                <p>Scripture a Day</p>
+            </div>
+        </div>
+
+        <!-- Form content -->
+        <div class="formContent">
+            <h3>Sign Up for Daily Scripture Feed</h3>
+            
+            <form id="myForm">
+                <label for="username">User Name:</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label>Gender:</label>
+                <div class="genderGroup">
+                    <label>
+                        <input type="radio" id="male" name="gender" value="male" required>
+                        Male
+                    </label>
+                    <label>
+                        <input type="radio" id="female" name="gender" value="female" required>
+                        Female
+                    </label>
+                </div>
+
+                <div class="checkboxSection">
+                    <input type="checkbox" id="newsletter" name="newsletter">
+                    <label for="newsletter">Subscribe to newsletter</label>
+                </div>
+
+                <div class="checkboxSection">
+                    <input type="checkbox" id="conditions" name="conditions" required>
+                    <label for="conditions">I acknowledge the terms and conditions</label>
+                </div>
+
+                <div class="submitSection">
+                    <button type="submit">Submit</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Scripture books footer -->
+        <div class="scriptureBooks">
+            <div class="bookItem">
+                <img src="images/old_testament.webp" alt="Old Testament">
+            </div>
+            <div class="bookItem">
+                <img src="images/new_testament.webp" alt="New Testament">
+            </div>
+            <div class="bookItem">
+                <img src="images/book_of_mormon.webp" alt="Book of Mormon">
+            </div>
+            <div class="bookItem">
+                <img src="images/doctrine_and_covenants.webp" alt="Doctrine and Covenants">
+            </div>
+            <div class="bookItem">
+                <img src="images/pearl_of_great_price.webp" alt="Pearl of Great Price">
+            </div>
+        </div>
+    </div>
+
+</body>
+    <script>
+        // Here is some Javascript to start looking forward to wdd131
+        document.getElementById("closeBtn").addEventListener("click", function () {
+            document.getElementById("formContainer").style.display = "none";
+         });
+        const form = document.getElementById('myForm');
+        const output = document.getElementById('output');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Stop form from actually submitting
+
+            const formData = new FormData(form);
+            const entries = [];
+
+            for (const [key, value] of formData.entries()) {
+                if (key == "password") {
+                    entries.push(`<strong>${key}</strong>: ${value} (you should probably encrypt the password)`);
+                } else {
+                    entries.push(`<strong>${key}</strong>: ${value}`);
+                }
+            }
+
+            output.innerHTML = `
+            <br>  
+            <h3>Here is the data that would be sent to the server:</h3>
+            <ul>
+                ${entries.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+            `;
+                });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,169 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background-color: #E8DCC4;
+  color: #2F4F4F;
+  text-align: center;
+}
+
+/* Header & Navigation */
+header {
+  background-color: #943c3c;
+  padding: 1.5rem 0;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+}
+
+nav a {
+  color: #E8DCC4;
+  text-decoration: none;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  transition: opacity 0.3s;
+}
+
+nav a:hover {
+  opacity: 0.7;
+}
+
+/* Hero Section */
+#hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+  background-color: #E8DCC4;
+  padding: 6rem 2rem 3rem;
+}
+
+#hero img {
+  width: 800px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+#hero h1 {
+  font-size: 3.5rem;
+  letter-spacing: 2px;
+  font-weight: normal;
+}
+
+/* Projects Section */
+#projects {
+  padding: 4rem 2rem;
+  background-color: #E8DCC4;
+}
+
+#projects h2 {
+  color: #943c3c;
+  letter-spacing: 2px;
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  font-weight: normal;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, 220px);
+  gap: 2rem;
+  justify-content: center;
+}
+
+.project {
+  border: 2px solid #943c3c;
+  background-color: transparent;
+  aspect-ratio: 4/3;
+  transition: transform 0.3s;
+}
+
+.project:hover {
+  transform: scale(1.02);
+}
+
+/* About Section */
+#about {
+  padding: 4rem 2rem 6rem;
+  background-color: #E8DCC4;
+}
+
+#about h2 {
+  color: #943c3c;
+  letter-spacing: 2px;
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  font-weight: normal;
+}
+
+.about-box {
+  border: 2px solid #943c3c;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+
+.about-box::before {
+  top: 35%;
+}
+
+.about-box::after {
+  top: 65%;
+}
+
+.about-box p {
+  line-height: 1.8;
+  color: #2F4F4F;
+  font-size: 1rem;
+}
+
+/* Footer */
+footer {
+  background-color: #943c3c;
+  color: #E8DCC4;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 1rem;
+}
+
+footer a {
+  color: #E8DCC4;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Highlight animation for about section */
+#about:target {
+    animation: highlight 3s ease-in-out;
+}
+
+@keyframes highlight {
+    0% {
+        background-color: transparent;
+    }
+    25% {
+        background-color: #f4e4c1; /* Lighter shade of your cream color */
+    }
+    75% {
+        background-color: #f4e4c1;
+    }
+    100% {
+        background-color: transparent;
+    }
+}
